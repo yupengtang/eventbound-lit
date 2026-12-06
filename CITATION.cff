@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use EventBound-Lit, please cite the paper below and LitBank."
+title: "EventBound-Lit"
+type: software
+authors:
+  - family-names: Tang
+    given-names: Yupeng
+    affiliation: Georgia Institute of Technology
+repository-code: "https://github.com/yupengtang/eventbound-lit"
+url: "https://yupengtang.github.io/eventbound-lit/"
+license: MIT
+version: 1.0.0
+preferred-citation:
+  type: conference-paper
+  title: "EventBound-Lit: What Do Narrative Transition Scores Measure?"
+  authors:
+    - family-names: Tang
+      given-names: Yupeng
+      affiliation: Georgia Institute of Technology
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  conference:
+    name: "AAAI-27"
+  year: 2027

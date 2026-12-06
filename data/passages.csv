@@ -1,0 +1,61 @@
+passage_id,title,split,litbank_id
+ebpd_0001,Bleak House,dev,1023_bleak_house
+ebpd_0002,Persuasion,dev,105_persuasion
+ebpd_0003,The Masque Of The Red Death,dev,1064_the_masque_of_the_red_death
+ebpd_0004,Tess Of The Durbervilles A Pure Woman,dev,110_tess_of_the_durbervilles_a_pure_woman
+ebpd_0005,Bartleby The Scrivener A Story Of Wallstreet,dev,11231_bartleby_the_scrivener_a_story_of_wallstreet
+ebpd_0006,The Secret Garden,dev,113_the_secret_garden
+ebpd_0007,The Secret Adversary,dev,1155_the_secret_adversary
+ebpd_0008,Alices Adventures In Wonderland,dev,11_alices_adventures_in_wonderland
+ebpd_0009,The Flying U Ranch,dev,1206_the_flying_u_ranch
+ebpd_0010,Treasure Island,dev,120_treasure_island
+ebpd_0011,Night And Day,dev,1245_night_and_day
+ebpd_0012,Jane Eyre An Autobiography,dev,1260_jane_eyre_an_autobiography
+ebpd_0013,Personality Plus Some Experiences Of Emma Mcchesney And Her Son Jock,test,12677_personality_plus_some_experiences_of_emma_mcchesney_and_her_son_jock
+ebpd_0014,Elizabeth And Her German Garden,test,1327_elizabeth_and_her_german_garden
+ebpd_0015,Pride And Prejudice,test,1342_pride_and_prejudice
+ebpd_0016,Great Expectations,test,1400_great_expectations
+ebpd_0017,Middlemarch,test,145_middlemarch
+ebpd_0018,The Quest Of The Silver Fleece A Novel,test,15265_the_quest_of_the_silver_fleece_a_novel
+ebpd_0019,The Moonstone,test,155_the_moonstone
+ebpd_0020,Emma,test,158_emma
+ebpd_0021,The Awakening And Selected Short Stories,test,160_the_awakening_and_selected_short_stories
+ebpd_0022,Mary A Fiction,test,16357_mary_a_fiction
+ebpd_0023,The Adventures Of Sherlock Holmes,test,1661_the_adventures_of_sherlock_holmes
+ebpd_0024,The Man Who Was Thursday A Nightmare,test,1695_the_man_who_was_thursday_a_nightmare
+ebpd_0025,Charlotte Temple,test,171_charlotte_temple
+ebpd_0026,The Picture Of Dorian Gray,test,174_the_picture_of_dorian_gray
+ebpd_0027,Adrift In New York Tom And Florence Braving The World,test,18581_adrift_in_new_york_tom_and_florence_braving_the_world
+ebpd_0028,Piccadilly Jim,test,2005_piccadilly_jim
+ebpd_0029,The Way Of All Flesh,test,2084_the_way_of_all_flesh
+ebpd_0030,Daisy Miller A Study,test,208_daisy_miller_a_study
+ebpd_0031,Clotelle A Tale Of The Southern States,test,2095_clotelle_a_tale_of_the_southern_states
+ebpd_0032,The Turn Of The Screw,test,209_the_turn_of_the_screw
+ebpd_0033,The Call Of The Wild,test,215_the_call_of_the_wild
+ebpd_0034,King Solomons Mines,test,2166_king_solomons_mines
+ebpd_0035,Sons And Lovers,test,217_sons_and_lovers
+ebpd_0036,Heart Of Darkness,test,219_heart_of_darkness
+ebpd_0037,Sister Carrie A Novel,test,233_sister_carrie_a_novel
+ebpd_0038,Dear Enemy,test,238_dear_enemy
+ebpd_0039,Moby Dick,test,2489_moby_dick
+ebpd_0040,O Pioneers,test,24_o_pioneers
+ebpd_0041,A Room With A View,test,2641_a_room_with_a_view
+ebpd_0042,Black Beauty,test,271_black_beauty
+ebpd_0043,The Good Soldier,test,2775_the_good_soldier
+ebpd_0044,Far From The Madding Crowd,test,27_far_from_the_madding_crowd
+ebpd_0045,To Have And To Hold,test,2807_to_have_and_to_hold
+ebpd_0046,Dubliners,test,2814_dubliners
+ebpd_0047,The Hound Of The Baskervilles,test,2852_the_hound_of_the_baskervilles
+ebpd_0048,Howards End,test,2891_howards_end
+ebpd_0049,The Mysteries Of Udolpho,test,3268_the_mysteries_of_udolpho
+ebpd_0050,Herland,test,32_herland
+ebpd_0051,The Scarlet Letter,test,33_the_scarlet_letter
+ebpd_0052,The Man Of The Forest,test,3457_the_man_of_the_forest
+ebpd_0053,Dracula,test,345_dracula
+ebpd_0054,Of Human Bondage,test,351_of_human_bondage
+ebpd_0055,Country Of The Pointed Firs,test,367_country_of_the_pointed_firs
+ebpd_0056,The War Of The Worlds,test,36_the_war_of_the_worlds
+ebpd_0057,Lady Bridget In The Nevernever Land A Story Of Australian Life,test,4051_lady_bridget_in_the_nevernever_land_a_story_of_australian_life
+ebpd_0058,Miss Marjoribanks,test,41286_miss_marjoribanks
+ebpd_0059,The Legend Of Sleepy Hollow,test,41_the_legend_of_sleepy_hollow
+ebpd_0060,A Portrait Of The Artist As A Young Man,test,4217_a_portrait_of_the_artist_as_a_young_man

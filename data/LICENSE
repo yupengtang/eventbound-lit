@@ -1,0 +1,10 @@
+The data in data/ and scores/ is licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution
+- Passage texts: public-domain works, as distributed with LitBank (https://github.com/dbamman/litbank).
+- Event and entity annotations (litbank_annotations.csv, and the labels derived from them): LitBank,
+  David Bamman, Sejal Popat, Sheng Shen, Matthew Sims, Jong Ho Park; CC BY 4.0. Changes: sentence alignment,
+  typed transition labels, surface features.
+- Derived labels, surface features, reader judgments and per-gap model scores: Yupeng Tang, EventBound-Lit
+  (AAAI 2027), CC BY 4.0.

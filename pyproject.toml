@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eventbound"
+version = "1.0.0"
+description = "EventBound-Lit: typed narrative transition targets with surface controls"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Yupeng Tang"}]
+dependencies = ["numpy>=1.26", "pandas>=2.0", "scipy>=1.11", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.8"]
+lm = ["torch>=2.1", "transformers>=4.45"]
+test = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["eventbound"]
