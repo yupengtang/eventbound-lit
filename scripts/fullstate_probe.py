@@ -1,7 +1,9 @@
 """Full hidden-state probes (Table 5, last two probe rows).
 
-Step 1 (GPU, about 30 minutes for Mistral-7B): mean-pooled layer-7 states before and after the 16-token prefix.
-    python scripts/fullstate_probe.py extract --out hidden_states_mistral7b_layer07.npz
+Step 1: mean-pooled layer-7 states before and after the 16-token prefix. Only the first nine decoder blocks are
+run. The paper's states were extracted in float32 on CPU (about 40 minutes with 24 cores and 80 GB of memory);
+on a GPU the script uses float16.
+    python scripts/fullstate_probe.py extract --device cpu --out hidden_states_mistral7b_layer07.npz
 Step 2 (CPU): passage-grouped logistic probes trained on development gaps, scored on test gaps, with the paired
 passage-cluster bootstrap against the fixed Mistral-7B KL score.
     python scripts/fullstate_probe.py probe --states hidden_states_mistral7b_layer07.npz
@@ -34,9 +36,15 @@ def extract(args):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
+    dtype = torch.float16 if device == "cuda" else torch.float32
     tok = AutoTokenizer.from_pretrained(MODEL)
-    model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype=torch.float16).to(device).eval()
+    model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype=dtype, low_cpu_mem_usage=True)
+    # hidden_states[layer + 1] is the output of block `layer` and does not depend on later blocks; keeping
+    # layer + 2 blocks also keeps the final norm away from it.
+    model.model.layers = model.model.layers[: args.layer + 2]
+    model.config.num_hidden_layers = args.layer + 2
+    model = model.to(device).eval()
     texts = {p.stem: p.read_text(encoding="utf-8") for p in sorted((data.DATA / "passages").glob("*.txt"))}
     gaps = data.load_labels()[KEY].merge(data.load_sentences(), on=KEY).sort_values(["passage_id", "unit_index"])
 
@@ -75,7 +83,7 @@ def fit_predict(x_tr, y_tr, g_tr, x_te, use_pca):
 
     steps = [("scale", StandardScaler())]
     if use_pca:
-        steps.append(("pca", PCA(n_components=min(128, x_tr.shape[0] - 1, x_tr.shape[1]))))
+        steps.append(("pca", PCA(n_components=min(128, x_tr.shape[0] - 1, x_tr.shape[1]), svd_solver="full")))
     steps.append(("logistic", LogisticRegression(max_iter=5000, solver="liblinear", class_weight="balanced",
                                                  random_state=42)))
     clf = GridSearchCV(Pipeline(steps), {"logistic__C": [0.0001, 0.001, 0.01, 0.1, 1.0]},
@@ -111,6 +119,7 @@ def main():
     e = sub.add_parser("extract")
     e.add_argument("--layer", type=int, default=7)
     e.add_argument("--out", type=Path, default=ROOT / "hidden_states_mistral7b_layer07.npz")
+    e.add_argument("--device", choices=["cuda", "cpu"], help="default: cuda if available")
     p = sub.add_parser("probe")
     p.add_argument("--states", type=Path, default=ROOT / "hidden_states_mistral7b_layer07.npz")
     args = ap.parse_args()
