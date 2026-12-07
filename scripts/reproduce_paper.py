@@ -90,7 +90,7 @@ def main():
     for t in TARGETS:
         got[f"surface.{t}"] = nauprc(y[t], surface[t])
 
-    # Table 2: family rows on broad and onset
+    # Table 3: family rows on broad and onset
     rows = []
     for t in ("expert_transition", "event_onset"):
         rows.append({"target": t, "family": "Surface classifier", "model": "19-feature logit",
@@ -110,12 +110,12 @@ def main():
         rows.append({"target": t, "family": "Best single surface cue", "model": best,
                      "nauprc": nauprc(y[t], test[best]), "auprc": auprc(y[t], test[best])})
     t2 = pd.DataFrame(rows)
-    t2.to_csv(args.out / "table2_families.csv", index=False)
+    t2.to_csv(args.out / "table3_families.csv", index=False)
     for r in t2.itertuples():
-        got[f"table2.{r.target}.{r.family}"] = r.nauprc
-        got[f"table2.{r.target}.{r.family}.auprc"] = r.auprc
+        got[f"table3.{r.target}.{r.family}"] = r.nauprc
+        got[f"table3.{r.target}.{r.family}.auprc"] = r.auprc
 
-    # Table 3: paired passage-cluster bootstrap tests
+    # Table 4: paired passage-cluster bootstrap tests
     def best_test(t, sig=None):
         m = cm[cm.target == t]
         m = m if sig is None else m[m.signal_name == sig]
@@ -139,12 +139,12 @@ def main():
         ("Onset: surface-best KL*", "event_onset", surface["event_onset"], s_of(best_test("event_onset", KL))),
     ]
     t3 = pd.DataFrame([{"comparison": n, **paired_test(y[t], a, b, pid)} for n, t, a, b in comps])
-    t3.to_csv(args.out / "table3_paired_tests.csv", index=False)
+    t3.to_csv(args.out / "table4_paired_tests.csv", index=False)
     for r in t3.itertuples():
         for k in ("delta", "ci_low", "ci_high", "p"):
-            got[f"table3.{r.comparison}.{k}"] = getattr(r, k)
+            got[f"table4.{r.comparison}.{k}"] = getattr(r, k)
 
-    # Table 4 and surface controls (shared bootstrap draws, as in the paper)
+    # Table 5 and surface controls (shared bootstrap draws, as in the paper)
     draws, pindex = passage_draws(pid)
     boot_rows = [np.repeat(np.arange(len(test)), d[pindex]) for d in draws]
     rng = np.random.default_rng(metrics.SEED)
@@ -173,14 +173,14 @@ def main():
                      "matched_lm_ci_low": np.nanquantile(mbl, 0.025), "matched_lm_ci_high": np.nanquantile(mbl, 0.975),
                      "abs_smd_before": b.before_smd.abs().mean(), "abs_smd_after": b.after_smd.abs().mean()})
     t4 = pd.DataFrame(rows)
-    t4.to_csv(args.out / "table4_types_and_controls.csv", index=False)
+    t4.to_csv(args.out / "table5_types_and_controls.csv", index=False)
     pd.concat(bal).to_csv(args.out / "matching_balance.csv", index=False)
     for r in t4.itertuples():
         for k in ("lm", "surface", "diff_ci_low", "residualized", "drop_ci_low", "drop_ci_high", "matched_n",
                   "matched_surface", "matched_lm", "abs_smd_before", "abs_smd_after"):
-            got[f"table4.{r.target}.{k}"] = getattr(r, k)
+            got[f"table5.{r.target}.{k}"] = getattr(r, k)
 
-    # Table 5: scalar-feature probes on Mistral-7B-Instruct scores and the fixed KL references
+    # Table 6: scalar-feature probes on Mistral-7B-Instruct scores and the fixed KL references
     mi = direct[direct.model_name == MISTRAL_INST]
     rep = mi[mi.signal_name == REPR].assign(f=lambda d: d.layer.map(lambda v: f"repr_L{v:02d}"))
     rep = rep.pivot_table(index="unit_id", columns="f", values="score", aggfunc="first").reset_index()
@@ -205,9 +205,9 @@ def main():
             r = cm[(cm.target == t) & (cm.model_name == m) & (cm.signal_name == KL)].iloc[0]
             rows.append({"target": t, "probe": f"Fixed KL, {m.split('/')[1]}", "n_features": 0, "nauprc": r.test_nauprc})
     t5 = pd.DataFrame(rows)
-    t5.to_csv(args.out / "table5_scalar_probes.csv", index=False)
+    t5.to_csv(args.out / "table6_scalar_probes.csv", index=False)
     for r in t5.itertuples():
-        got[f"table5.{r.target}.{r.probe}"] = r.nauprc
+        got[f"table6.{r.target}.{r.probe}"] = r.nauprc
 
     # Reader audit (Table S1)
     from sklearn.metrics import cohen_kappa_score

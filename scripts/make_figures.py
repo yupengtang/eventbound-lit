@@ -4,7 +4,7 @@
 
 figures/transition_types.pdf   main paper, Figure 2 (selected LM score vs surface classifier by target)
 figures/kl_scaling.pdf         supplement, Figure S1 (broad KL nAUPRC against parameter count)
-The overview figure (Figure 1) is a drawn diagram; its numbers come from Tables 2 and 4.
+The overview figure (Figure 1) is a drawn diagram; its numbers come from Tables 3 and 5.
 """
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ def is_instruct(name: str) -> bool:
 
 
 def transition_types():
-    t = pd.read_csv(RES / "table4_types_and_controls.csv").set_index("target")
+    t = pd.read_csv(RES / "table5_types_and_controls.csv").set_index("target")
     order = ["expert_transition", "entity_shift", "character_shift", "location_shift", "event_onset"]
     names = ["Broad union", "Entity shift", "Character shift", "Location shift", "Event onset"]
     lm, sf = t.loc[order, "lm"].to_numpy(), t.loc[order, "surface"].to_numpy()
@@ -88,7 +88,7 @@ def transition_types():
 
 def kl_scaling():
     k = pd.read_csv(RES / "kl_by_model.csv")
-    surface = pd.read_csv(RES / "table4_types_and_controls.csv").set_index("target").loc["expert_transition", "surface"]
+    surface = pd.read_csv(RES / "table5_types_and_controls.csv").set_index("target").loc["expert_transition", "surface"]
     k = k[k.model_name.isin(PARAMS_M)]
     fig, ax = plt.subplots(figsize=(3.21, 2.65))
     for name, score in zip(k.model_name, k.expert_transition):

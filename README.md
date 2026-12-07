@@ -69,7 +69,7 @@ development gaps only.
 
 ```bash
 python -m pytest -q tests                         # smoke test, under a minute on a laptop
-python scripts/reproduce_paper.py                 # Tables 1-5 (scalar rows), controls, audit; about 2 minutes
+python scripts/reproduce_paper.py                 # Tables 1-6 (scalar rows), controls, audit; about 2 minutes
 python scripts/make_figures.py                    # Figure 2 and Figure S1
 ```
 
@@ -85,7 +85,7 @@ python scripts/build_labels.py --litbank external/litbank
 # label values identical: 6505/6505
 ```
 
-The full-state probes in Table 5 read layer-7 hidden states of Mistral-7B. Extraction runs the first nine decoder
+The full-state probes in Table 6 read layer-7 hidden states of Mistral-7B. Extraction runs the first nine decoder
 blocks; the paper used float32 on CPU (about 40 minutes with 24 cores and 80 GB of memory):
 
 ```bash
@@ -133,7 +133,7 @@ without labels, lowers it from 0.193 to 0.093; on 542 feature-matched gaps it fa
 | Location shift | Qwen3-0.6B-Instruct entropy | 0.049 | 0.283 |
 | Event onset | Llama-3.1-8B-Instruct representation change, layer 9 | 0.014 | 0.096 |
 
-Probes trained on development gaps (Table 5) read model states directly. A logistic probe on the 4,096-dimensional
+Probes trained on development gaps (Table 6) read model states directly. A logistic probe on the 4,096-dimensional
 layer-7 state difference of Mistral-7B reaches 0.058 on event onset (95% CI [0.028, 0.104]) against 0.009 for fixed
 KL from the same model, a paired difference of 0.048 (95% CI [-0.005, 0.097]); on the broad union it reaches 0.298
 against 0.247. The concatenated states reduced to 128 principal components stay near zero (-0.016 and 0.007).

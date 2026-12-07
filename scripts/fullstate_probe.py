@@ -1,4 +1,4 @@
-"""Full hidden-state probes (Table 5, last two probe rows).
+"""Full hidden-state probes (Table 6, last two probe rows).
 
 Step 1: mean-pooled layer-7 states before and after the 16-token prefix. Only the first nine decoder blocks are
 run. The paper's states were extracted in float32 on CPU (about 40 minutes with 24 cores and 80 GB of memory);
@@ -110,7 +110,7 @@ def probe(args):
                          "ci_low": r["ci_low"], "ci_high": r["ci_high"], "p": r["p"]})
     out = pd.DataFrame(rows)
     print(out.round(3).to_string(index=False))
-    out.to_csv(ROOT / "results/table5_fullstate_probes.csv", index=False)
+    out.to_csv(ROOT / "results/table6_fullstate_probes.csv", index=False)
 
 
 def main():
