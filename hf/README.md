@@ -79,7 +79,7 @@ Measure?* It labels every sentence gap in 60 public-domain literary passages wit
 derived from LitBank's expert event and entity annotations, and ships the local surface features and per-gap
 language-model scores needed to test what a narrative transition score responds to.
 
-- **Paper:** PAPER_URL (arXiv: https://arxiv.org/abs/ARXIV_ID)
+- **Paper:** [EventBound-Lit: What Do Narrative Transition Scores Measure?](https://yupengtang.github.io/eventbound-lit/assets/eventbound-lit_extended.pdf) (AAAI 2027, with supplement)
 - **Code:** https://github.com/yupengtang/eventbound-lit
 - **Project page:** https://yupengtang.github.io/eventbound-lit/
 - **Author:** Yupeng Tang, Georgia Institute of Technology

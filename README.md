@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
+  <a href="docs/assets/eventbound-lit_extended.pdf"><img alt="Paper" src="https://img.shields.io/badge/Paper-PDF-b31b1b"></a>
   <a href="https://yupengtang.github.io/eventbound-lit/"><img alt="Project page" src="https://img.shields.io/badge/Project-page-2b6cb0"></a>
-  <a href="https://arxiv.org/abs/ARXIV_ID"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-ARXIV_ID-b31b1b"></a>
   <a href="https://huggingface.co/datasets/yupengtang/eventbound-lit"><img alt="Dataset" src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-eventbound--lit-ffcc4d"></a>
   <a href="LICENSE"><img alt="Code license" src="https://img.shields.io/badge/code-MIT-555555"></a>
   <a href="data/LICENSE"><img alt="Data license" src="https://img.shields.io/badge/data-CC%20BY%204.0-555555"></a>
