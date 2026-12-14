@@ -17,10 +17,8 @@
 
 <p align="center"><img src="docs/assets/overview.png" width="92%" alt="EventBound-Lit overview"></p>
 
-**TL;DR.** Language-model surprise and update scores line up with narrative transitions, but on literary text a
-classifier that sees only local surface form ranks those transitions more than twice as well, and regressing the
-best LM score on surface features roughly halves it. EventBound-Lit gives typed transition targets with surface
-controls so that a score's alignment can be separated from how transitions are worded.
+**TL;DR.** Language-model surprise partly measures wording: a classifier that sees only surface form ranks narrative
+transitions more than twice as well.
 
 ## What is in this repository
 
